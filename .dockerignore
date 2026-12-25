@@ -1,0 +1,33 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+.venv-1/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git & docs/tests (optional—keep tests if you run pytest inside Docker)
+.git/
+.gitignore
+*.md
+tests/
+
+# Local data / vector stores (mount these as volumes instead)
+data/
+*.sqlite
+*.db

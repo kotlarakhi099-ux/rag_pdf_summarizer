@@ -1,33 +1,17 @@
 import os
-
-from dotenv import load_dotenv
-
-load_dotenv(override=True)
-
 from pydantic_ai import Agent
+from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.models.fallback import FallbackModel
 from app.schemas import ClassificationResult, SummaryResult
 
-MODEL_NAME = os.getenv("AI_MODEL", "google:gemini-3.8-flash")
+PRIMARY_MODEL = os.getenv("AI_MODEL", "google-gla:gemini-3.8-flash")
+FALLBACK_MODEL = os.getenv("AI_FALLBACK_MODEL", "google-gla:gemini-2.5-flash")
 
-
-classifier_agent = Agent(
-    MODEL_NAME,
-    output_type=ClassificationResult,
-    retries=2,
-    system_prompt=(
-        "Classify customer support messages accurately. "
-        "Escalate when there is data loss, outages, security issues, or angry churn risk."
-    ),
+model = FallbackModel(
+    PRIMARY_MODEL,
+    FALLBACK_MODEL,
+    fallback_on=(ModelAPIError,),
 )
 
-
-
-summarizer_agent = Agent(
-    MODEL_NAME,
-    output_type=SummaryResult,
-    retries=2,
-    system_prompt=(
-        "Summarize study or meeting notes concisely. "
-        "Separate factual takeaways, concrete action items, and unresolved questions."
-    ),
-)
+classifier_agent = Agent(model, output_type=ClassificationResult, retries=2)
+summarizer_agent = Agent(model, output_type=SummaryResult, retries=2)

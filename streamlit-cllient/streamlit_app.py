@@ -4,9 +4,18 @@ import streamlit as st
 st.set_page_config(page_title="AI Workspace Client", layout="wide")
 
 
+import os
+import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
+
+
 def get_api_base_url() -> str:
-    url = st.session_state.get("api_base_url") or st.secrets.get("API_BASE_URL", "")
-    return url.rstrip("/")
+    try:
+        url = st.secrets.get("API_BASE_URL", "")
+    except StreamlitSecretNotFoundError:
+        url = ""
+    return (url or os.getenv("API_BASE_URL", "")).strip().rstrip("/")
+
 
 
 def post_json(path: str, payload: dict, timeout: float = 60.0) -> dict:

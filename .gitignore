@@ -1,3 +1,6 @@
 .env
 .venv/
 _pycache_/
+
+.streamlit/secrets.toml
+streamlit-cllient/secrets.toml
